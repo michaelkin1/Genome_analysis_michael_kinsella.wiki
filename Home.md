@@ -1,0 +1,123 @@
+# **Project - Michael Kinsella**
+#### _RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum_ (Zhang _et al._ 2017)
+
+
+## Short summary of Article: 
+Zhang et al. studies the genes involved in the growth of vancomycin-resistant Enterococcus faecium in order to find new potential targets for antimicrobial methods.  
+E. faecium causes infections and with an increase in antibitoic resitance they pose a problem in modern healthcare. To study their growth Zhang et al. used RNA-sequencing and transposon sequencing. They used Illumina, Nanopore and Pacbio sequencing. They the gew of the bacteria in human serum as well as brain heart infusion broth (BHI) as a nutrient rich medium and compared the expressions of genes between the serums. 
+
+**Main Goal:** Determine genes important in growth of E. faecium in human serum. 
+## Project-plan:
+### 1. Quality control (preprocessing)
+#### FastQC
+* **Function:** Quality control 
+* **Data-type:** Raw Illumina reads (UPPMAX: genomics_data folder) 
+* **Time:** 10 min
+
+### 2. Preproccessing
+#### Trimmomatic:
+* **Function:** Removes adapters and low quality bases, used for Illumina reads. 
+* **Data-type:** Raw Illumina reads (UPPMAX: genomics_data folder)
+* **Time:** 1h 40min (50min per file, 2 files)
+* **Note:** compare FastQC and Trimmomatic 
+
+### 3. Assembly
+#### Canu 
+* **Function:**  Produces a contig, has processing within the software. 
+* **Data-type:** Raw Pacbio and Nanopore reads (UPPMAX: genomics_data folder)
+* **Data-type (output):** FASTA
+* **Time:** 4,5h
+
+#### Spades 
+* **Function:** While using pacbio or nanopore as a reference - scaffolding
+* **Data-type (input):** Raw Illumina reads (UPPMAX: genomics_data folder)
+* **Data-type (output):** FASTA
+* **Time:** 2h
+
+### 4. Quality control after assembly
+#### FastQC
+* **Function:** Quality control of assembly 
+* **Data-type (input):** FASTQ (use for Canu and Spades separetely - make FASTA to FASTQ file)
+* **Data-type (output):** HTML
+* **Time:** 20min (2 files)
+
+#### Quast 
+* **Function:**  Compare assemblies for quality control 
+* **Data-type (input):** FASTA (Genome assemblies from Canu and Spades)
+* **Data-type (output):** HTML
+* **Time:**  15min
+
+#### MUMmerplot
+* **Function:** Alignment for quality control
+* **Data-type (input):** FASTA produced from Nucmer (Comparing the genome assembly Canu and Spades to each other as quaility control) 
+* **Data-type (output):** HTML
+* **Time:** 5min
+
+### 5. Annotation
+#### Prokka 
+* **Function:** Structural and functional annotation
+* **Data-type (input):** FASTA (use the file from assembly with highest quality)
+* **Data-type (output):** Various files
+* **Time:** 
+
+### 6. Synteny comparison 
+#### MUMmerplot
+* **Function:**  Alignment to check for synteny 
+* **Data-type (input):** FASTA produced from Nucmer (Comparing the genome assembly from Canu or Spades depending which one has the best quality to the genome of E. durans (based of dendrogram in article by Lebreton _et al._ 2014) 
+* **Data-type (output):** Images 
+* **Time:** 5min
+
+### 7. Alignment/Mapping
+#### BWA
+* **Function:** Maps sequences against reference genome
+* **Data-type (input):** FASTQ and FASTA (Converted from the highest quality assembly FASTA, FASTA from reference) 
+* **Data-type (output):** SAM (can be converted to BAM using SAMtools)
+* **Time:** ??
+
+### 8. Expression analysis 
+#### HTseq
+* **Function:**  Count reads (python package)
+* **Data-type (input):** BAM and GFF (BAM from BWA, GFF from the BAM file using e.g., stringtie)
+* **Data-type (output):** txt file
+* **Time:** 2-7h
+
+#### DESeq2
+* **Function:** estimate variance-mean dependence in the counted reads against gene features (R-package)
+* **Data-type (input):** BAM file (from BWA and SAMtools)
+* **Data-type (output):** Varies
+* **Time:** Depends
+
+### 9. SNP-analysis 
+#### BCFtools
+* **Function:** analyze Single Nucleotide Polymorphisms (SNPs)
+* **Data-type (input):** Illumina reads and extra reads from McGann _et al._ (2016) 
+* **Data-type (output):** various files
+* **Time:** 1h 30min
+
+### 10. Visualization
+#### 
+* **Function:**  
+* **Data-type (input):** 
+* **Data-type (output):**
+* **Time:** 
+
+## Text summary of the steps above
+
+First check quality of raw data with FastQC and trim the illumina reads with trimmomatic, and compare FastQC and trimmomatic. 
+Then assemble the genomes with Spades and Canu, spades uses the illumina reads with PacBio or Nanopore reads as reference (scaffolding), while Canu uses the Nanopore and PacBio data to produce contigs (assembly). The assemblies will produce as FASTA file. 
+Then evuluate this assembly with MUMmerplot, Quast and FastQC to determine which assembly has best quality. 
+Then for synteny-analysis use MUMmerplot again with a reference from E. durans, and annotate the assembly with Prokka. 
+Thereafter, using BWA we can align the genome-assembly to a reference (which is important for the expression-analysis), which produces a SAM-file, which can be converted to a BAM-file via SAMtools. 
+We can then study the expression levels via HTseq and DESeq2 (python and R package respectively) using the BAM-file. 
+BCFTools will also be used for SNP-analysis. 
+Visualisation will be done through. 
+
+## References 
+Lebreton F, Willems RJL, Gilmore MS. 2014. Enterococcus Diversity, Origins in Nature, and Gut Colonization. Enterococci: From Commensals to Leading Causes of Drug Resistant Infection 
+
+McGann P, Bunin JL, Snesrud E, Singh S, Maybank R, Ong AC, Kwak YI, Seronello S, Clifford RJ, Hinkle M, Yamada S, Barnhill J, Lesho E. 2016. Real time application of whole genome sequencing for outbreak investigation – What is an achievable turnaround time? Diagnostic Microbiology and Infectious Disease 85: 277–282.
+
+
+### Overview of paper-specific challenges and the softwares which will be used for these:  
+![image](https://user-images.githubusercontent.com/128709384/228284267-64657c8b-86d9-4044-b6e6-74f76f2484ac.png)
+
