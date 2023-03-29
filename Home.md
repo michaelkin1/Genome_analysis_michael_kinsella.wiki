@@ -99,9 +99,9 @@ First check quality of raw data with FastQC and trim the illumina reads with tri
 Then assemble the genomes with Spades and Canu, spades uses the illumina reads with PacBio or Nanopore reads as reference (scaffolding), while Canu uses the Nanopore and PacBio data to produce contigs (assembly). The assemblies will produce as FASTA file. 
 Then evuluate this assembly with MUMmerplot, Quast and FastQC to determine which assembly has best quality. 
 Then for synteny-analysis use MUMmerplot again with a reference from E. durans, and annotate the assembly with Prokka. 
-Thereafter, using BWA we can align the genome-assembly to a reference (which is important for the expression-analysis), which produces a SAM-file, which can be converted to a BAM-file via SAMtools. 
-We can then study the expression levels via HTseq and DESeq2 (python and R package respectively) using the BAM-file. 
-BCFTools will also be used for SNP-analysis. 
+Thereafter, using BWA we can align the genome-assembly to a RNA-seq and TN-seq for the different serums (which is important for the expression-analysis), which produces a SAM-file, which can be converted to a BAM-file via SAMtools. 
+We can then study the expression levels via HTseq (python) using the BAM-file. 
+BCFTools will also be used for SNP-analysis which can tell us if SNPs are responsible for differences in growth. 
 
 ## References 
 Lebreton F, Willems RJL, Gilmore MS. 2014. Enterococcus Diversity, Origins in Nature, and Gut Colonization. Enterococci: From Commensals to Leading Causes of Drug Resistant Infection 
