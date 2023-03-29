@@ -1,19 +1,27 @@
 # **Project - Michael Kinsella**
 #### _RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum_ (Zhang _et al._ 2017)
 
-
-## Short summary of Article: 
+<details>
+<summary> Short summary of Article:</summary>
 Zhang et al. studies the genes involved in the growth of vancomycin-resistant Enterococcus faecium in order to find new potential targets for antimicrobial methods.  
 E. faecium causes infections and with an increase in antibitoic resitance they pose a problem in modern healthcare. To study their growth Zhang et al. used RNA-sequencing and transposon sequencing. They used Illumina, Nanopore and Pacbio sequencing. They then grew the bacteria in human serum as well as brain heart infusion broth (BHI - a nutrient rich medium) and compared the expressions of genes between the serums. 
+</details>
+
 
 **Main Goal:** Determine genes important in growth of E. faecium in human serum. 
-## Project-plan:
+
+<details>
+
+<summary>Project-plan:</summary>
+
+
 ### 1. Quality control (preprocessing)
 #### FastQC
 * **Function:** Quality control 
 * **Data-type (input):** Raw Illumina reads (UPPMAX: genomics_data folder) 
 * **Data-type (output):** HTML
 * **Time:** 10 min
+
 
 ### 2. Preproccessing
 #### Trimmomatic
@@ -92,8 +100,12 @@ E. faecium causes infections and with an increase in antibitoic resitance they p
 * **Data-type (output):** various files
 * **Time:** 1h 30min
 
+</details>
 
-## Text summary of the steps above
+
+<details>
+
+<summary>Text summary of the steps above</summary>
 
 First check quality of raw data with FastQC and trim the illumina reads with trimmomatic, and compare FastQC and trimmomatic. 
 Then assemble the genomes with Spades and Canu, spades uses the illumina reads with PacBio or Nanopore reads as reference (scaffolding), while Canu uses the Nanopore and PacBio data to produce contigs (assembly). The assemblies will produce as FASTA file. 
@@ -102,13 +114,17 @@ Then for synteny-analysis use MUMmerplot again with a reference from E. durans, 
 Thereafter, using BWA we can align the genome-assembly to a RNA-seq and TN-seq for the different serums (which is important for the expression-analysis), which produces a SAM-file, which can be converted to a BAM-file via SAMtools. 
 We can then study the expression levels via HTseq (python) using the BAM-file. 
 BCFTools will also be used for SNP-analysis which can tell us if SNPs are responsible for differences in growth. 
+</details>
+
+<details>
+
+<summary> Overview of paper-specific challenges and the softwares which will be used for these:</summary>
+
+![image](https://user-images.githubusercontent.com/128709384/228542077-c509faed-ab98-4f0e-8552-d1fa9d27eb9d.png)
+
+</details>
 
 ## References 
 Lebreton F, Willems RJL, Gilmore MS. 2014. Enterococcus Diversity, Origins in Nature, and Gut Colonization. Enterococci: From Commensals to Leading Causes of Drug Resistant Infection 
 
 McGann P, Bunin JL, Snesrud E, Singh S, Maybank R, Ong AC, Kwak YI, Seronello S, Clifford RJ, Hinkle M, Yamada S, Barnhill J, Lesho E. 2016. Real time application of whole genome sequencing for outbreak investigation – What is an achievable turnaround time? Diagnostic Microbiology and Infectious Disease 85: 277–282.
-
-
-### Overview of paper-specific challenges and the softwares which will be used for these:  
-![image](https://user-images.githubusercontent.com/128709384/228542077-c509faed-ab98-4f0e-8552-d1fa9d27eb9d.png)
-
