@@ -51,7 +51,7 @@ E. faecium causes infections and with an increase in antibitoic resitance they p
 
 #### MUMmerplot
 * **Function:** Alignment for quality control
-* **Data-type (input):** FASTA produced from Nucmer (Comparing the genome assembly Canu and Spades to each other as quaility control) 
+* **Data-type (input):** FASTA produced from Nucmer (Comparing the genome assembly Canu and Spades to each other as quality control) 
 * **Data-type (output):** HTML
 * **Time:** 5min
 
@@ -75,7 +75,7 @@ E. faecium causes infections and with an increase in antibitoic resitance they p
 * **Data-type (input):** FASTQ and FASTA (Converted from the highest quality assembly FASTA, FASTA from reference) 
 * **Data-type (output):** SAM (will be converted to BAM using **SAMtools**)
 * **Time:** ??
-* **Note:** Here we compare the assembled genome to the RNA-seq data (two different serums), and thereafter we can HTSeq to see what genes have a high expression in the different mediums. 
+* **Note:** Here we compare the assembled genome to the RNA-seq and Tn-seq data (two different serums), and thereafter we can HTSeq to see what genes have a high expression in the different mediums. 
 
 ### 8. Expression analysis 
 #### HTSeq
@@ -83,6 +83,7 @@ E. faecium causes infections and with an increase in antibitoic resitance they p
 * **Data-type (input):** BAM and GFF (BAM from BWA, GFF from the BAM file using e.g., **Stringtie**)
 * **Data-type (output):** txt file
 * **Time:** 2-7h
+* **Note:** can use for both Tn-seq and RNA-seq data
 
 ### 9. SNP-analysis 
 #### BCFtools
@@ -91,12 +92,6 @@ E. faecium causes infections and with an increase in antibitoic resitance they p
 * **Data-type (output):** various files
 * **Time:** 1h 30min
 
-### 10. Visualization
-#### 
-* **Function:**  
-* **Data-type (input):** 
-* **Data-type (output):**
-* **Time:** 
 
 ## Text summary of the steps above
 
@@ -107,7 +102,6 @@ Then for synteny-analysis use MUMmerplot again with a reference from E. durans, 
 Thereafter, using BWA we can align the genome-assembly to a reference (which is important for the expression-analysis), which produces a SAM-file, which can be converted to a BAM-file via SAMtools. 
 We can then study the expression levels via HTseq and DESeq2 (python and R package respectively) using the BAM-file. 
 BCFTools will also be used for SNP-analysis. 
-Visualisation will be done through. 
 
 ## References 
 Lebreton F, Willems RJL, Gilmore MS. 2014. Enterococcus Diversity, Origins in Nature, and Gut Colonization. Enterococci: From Commensals to Leading Causes of Drug Resistant Infection 
@@ -116,5 +110,5 @@ McGann P, Bunin JL, Snesrud E, Singh S, Maybank R, Ong AC, Kwak YI, Seronello S,
 
 
 ### Overview of paper-specific challenges and the softwares which will be used for these:  
-![image](https://user-images.githubusercontent.com/128709384/228284267-64657c8b-86d9-4044-b6e6-74f76f2484ac.png)
+![image](https://user-images.githubusercontent.com/128709384/228542077-c509faed-ab98-4f0e-8552-d1fa9d27eb9d.png)
 
