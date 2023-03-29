@@ -4,20 +4,22 @@
 
 ## Short summary of Article: 
 Zhang et al. studies the genes involved in the growth of vancomycin-resistant Enterococcus faecium in order to find new potential targets for antimicrobial methods.  
-E. faecium causes infections and with an increase in antibitoic resitance they pose a problem in modern healthcare. To study their growth Zhang et al. used RNA-sequencing and transposon sequencing. They used Illumina, Nanopore and Pacbio sequencing. They the gew of the bacteria in human serum as well as brain heart infusion broth (BHI) as a nutrient rich medium and compared the expressions of genes between the serums. 
+E. faecium causes infections and with an increase in antibitoic resitance they pose a problem in modern healthcare. To study their growth Zhang et al. used RNA-sequencing and transposon sequencing. They used Illumina, Nanopore and Pacbio sequencing. They then grew the bacteria in human serum as well as brain heart infusion broth (BHI - a nutrient rich medium) and compared the expressions of genes between the serums. 
 
 **Main Goal:** Determine genes important in growth of E. faecium in human serum. 
 ## Project-plan:
 ### 1. Quality control (preprocessing)
 #### FastQC
 * **Function:** Quality control 
-* **Data-type:** Raw Illumina reads (UPPMAX: genomics_data folder) 
+* **Data-type (input):** Raw Illumina reads (UPPMAX: genomics_data folder) 
+* **Data-type (output):** HTML
 * **Time:** 10 min
 
 ### 2. Preproccessing
-#### Trimmomatic:
+#### Trimmomatic
 * **Function:** Removes adapters and low quality bases, used for Illumina reads. 
-* **Data-type:** Raw Illumina reads (UPPMAX: genomics_data folder)
+* **Data-type (input):** Raw Illumina reads (UPPMAX: genomics_data folder)
+* **Data-type (output):** FASTA
 * **Time:** 1h 40min (50min per file, 2 files)
 * **Note:** compare FastQC and Trimmomatic 
 
@@ -30,7 +32,7 @@ E. faecium causes infections and with an increase in antibitoic resitance they p
 
 #### Spades 
 * **Function:** While using pacbio or nanopore as a reference - scaffolding
-* **Data-type (input):** Raw Illumina reads (UPPMAX: genomics_data folder)
+* **Data-type (input):** Trimmed Illumina reads 
 * **Data-type (output):** FASTA
 * **Time:** 2h
 
@@ -69,27 +71,22 @@ E. faecium causes infections and with an increase in antibitoic resitance they p
 
 ### 7. Alignment/Mapping
 #### BWA
-* **Function:** Maps sequences against reference genome
+* **Function:** Maps sequences against annotated reference genome
 * **Data-type (input):** FASTQ and FASTA (Converted from the highest quality assembly FASTA, FASTA from reference) 
-* **Data-type (output):** SAM (can be converted to BAM using SAMtools)
+* **Data-type (output):** SAM (will be converted to BAM using **SAMtools**)
 * **Time:** ??
+* **Note:** Here we compare the assembled genome to the RNA-seq data (two different serums), and thereafter we can HTSeq to see what genes have a high expression in the different mediums. 
 
 ### 8. Expression analysis 
-#### HTseq
+#### HTSeq
 * **Function:**  Count reads (python package)
-* **Data-type (input):** BAM and GFF (BAM from BWA, GFF from the BAM file using e.g., stringtie)
+* **Data-type (input):** BAM and GFF (BAM from BWA, GFF from the BAM file using e.g., **Stringtie**)
 * **Data-type (output):** txt file
 * **Time:** 2-7h
 
-#### DESeq2
-* **Function:** estimate variance-mean dependence in the counted reads against gene features (R-package)
-* **Data-type (input):** BAM file (from BWA and SAMtools)
-* **Data-type (output):** Varies
-* **Time:** Depends
-
 ### 9. SNP-analysis 
 #### BCFtools
-* **Function:** analyze Single Nucleotide Polymorphisms (SNPs)
+* **Function:** analyze Single Nucleotide Polymorphisms (SNPs) - can show us if a SNP is more common i one population and if this is associated with differences in gene expression. 
 * **Data-type (input):** Illumina reads and extra reads from McGann _et al._ (2016) 
 * **Data-type (output):** various files
 * **Time:** 1h 30min
