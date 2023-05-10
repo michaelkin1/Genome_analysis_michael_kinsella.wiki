@@ -19,13 +19,35 @@
 
 <img width="477" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/7788aca0-b4b7-455d-85a3-4f4831141436">
 
-### Discussion:
-
 ### PROKKA
 
-<img width="342" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/fdc7c9b4-acba-41b7-8e73-a2115875677e">
+<img width="458" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/4c51e7d8-c1eb-41ca-8f3a-b73f3f6e67be">
+
+### MUMmerplot
+
+<img width="401" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/479c3df8-5c47-46b5-908c-02244dbb416b">
+
+
+
+### BLASTn
+
+<img width="849" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/cfc65613-865e-4b0b-bc60-58b43a72a9a6">
+
+### Discussion:
+
 
 
 ## 4. Annotation - Prokka
 ## 5. Mapping & Counting Reads - BWA & HTSeq
 ## 6. Differential Expression Analysis - DESeq2 (Rstudio)
+
+### Log fold change plot
+<img width="944" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/3a267cb2-65a8-4885-8ecc-a73debffa7de">
+
+### Significant differentially expressed genes (alpha = 0.05):
+<img width="475" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/93c89003-4dcb-4dbe-8859-23a45a949ac0">
+
+### Significant differentially expressed genes (alpha = 0.01):
+
+<img width="472" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/c65e3b36-219b-448b-9386-832144c0af05">
+
