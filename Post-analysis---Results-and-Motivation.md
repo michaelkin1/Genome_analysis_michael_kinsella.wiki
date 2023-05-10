@@ -1,5 +1,12 @@
 ## 1. Trimming - Trimmomatic
+
+### Discussion: 
+We do trimmomatic on the Illumina reads to remove the adapaters from the forwards and reverse reads. 
+
 ## 2. Assembly - Canu & Spades
+### Discussion: 
+After trimmomatic (and FastQC) we do two different assemblies; Canu and Spades. They differ slightly 
+
 ## 3. Quality Control (Pre & Post trimming/Assembly) - MUMmerplot, BLAST, Quast, FastQC
 ### FASTQC: 
 ### Results:
