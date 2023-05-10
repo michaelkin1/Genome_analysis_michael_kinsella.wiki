@@ -51,10 +51,19 @@ After trimmomatic (and FastQC) we do two different assemblies; Canu and Spades. 
 ### Log fold change plot
 <img width="944" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/3a267cb2-65a8-4885-8ecc-a73debffa7de">
 
+
+<img width="936" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/96be1b6d-7fe5-42d7-b273-2943458b5eb1">
+
+
 ### Significant differentially expressed genes (alpha = 0.05):
 <img width="475" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/93c89003-4dcb-4dbe-8859-23a45a949ac0">
 
 ### Significant differentially expressed genes (alpha = 0.01):
 
 <img width="472" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/c65e3b36-219b-448b-9386-832144c0af05">
+
+
+
+<img width="470" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/cd1b3a28-0166-4cd1-952f-a382f1bba25a">
+
 
