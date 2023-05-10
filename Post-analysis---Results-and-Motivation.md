@@ -23,6 +23,7 @@
 
 ### PROKKA
 
+<img width="342" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/fdc7c9b4-acba-41b7-8e73-a2115875677e">
 
 
 ## 4. Annotation - Prokka
