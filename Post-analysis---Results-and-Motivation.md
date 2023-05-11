@@ -1,7 +1,7 @@
 ## 1. Trimming - Trimmomatic
 
 ### Discussion: 
-We do trimmomatic on the Illumina reads to remove the adapaters from the forwards and reverse reads. 
+We do trimmomatic on the Illumina reads to remove the adapaters from both the forwards and reverse reads. 
 
 ## 2. Assembly - Canu & Spades
 ### Discussion: 
