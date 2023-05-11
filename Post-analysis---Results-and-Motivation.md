@@ -5,7 +5,7 @@ We do trimmomatic on the Illumina reads to remove the adapaters from both the fo
 
 ## 2. Assembly - Canu & Spades
 ### Discussion: 
-After trimmomatic (and FastQC) we do two different assemblies; Canu and Spades. They differ slightly 
+After trimmomatic (and FastQC) we do two different assemblies; Canu and Spades. Canu uses long reads (Pacbio and Nanopore) while Spades uses short reads (Illumina) and Nanopore as reference for scaffolding. Canu also has an trimming step built into the algorithm which means we don't (neccesailry) need to do any clean up with the long reads as we do with the Illumina reads, since Spades doesn't have the same trimming step. By doing two assemblies I can then evuluate the two assemblies and compare them to see whcih assembly produces the best result and use that one for downstream analysis. 
 
 ## 3. Quality Control (Pre & Post trimming/Assembly) - MUMmerplot, BLAST, Quast, FastQC
 ### FASTQC: 
@@ -35,17 +35,31 @@ After trimmomatic (and FastQC) we do two different assemblies; Canu and Spades. 
 <img width="401" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/479c3df8-5c47-46b5-908c-02244dbb416b">
 
 
-
 ### BLASTn
 
 <img width="849" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/cfc65613-865e-4b0b-bc60-58b43a72a9a6">
 
-### Discussion:
+**FASTQC:**
 
+Here we can see four plots of forward and reverse Illumina reads, before and after using trimmomatic. Both reads show high quality (green area), even though the reverse reads have a high standard deviation. Furthermore, we can see virtually no difference between the pre- and post trimmomatic data, suggesting that the raw Illumina reads data was already trimmed. 
 
+**PROKKA:**
+
+Here's a table from the Prokka evulation of the Spades and Canu assemblies. There are mutiple variables we can look at for evaluating quality such as mismatches, misasemblies, N50, etc., but here we mostly care about number of contigs and total length, in which Canu has fewer contigs and a larger total length. Therefore I choose Canu for downstream analysis.
+
+**MUMmerplot:** 
+
+Here we can see that the 
+
+**BLASTn:** 
+
+Here compare the nucleotide sequence of the Canu assembly to the reference genome of the organism of interest, Enteroccocus Faecium. We can see here, similarily to MUMmerplot, that the Canu assembly (bottom of figure) covers/maps to almost all of the reference genome (top of figure), which is a good sign of a good assembly. 
 
 ## 4. Annotation - Prokka
+Prokka is primarily designed for prokaryotes and provides a functional annotation of the Canu assembly. Genus and kingdom is specified for E. faecium to aid the annotation. 
+
 ## 5. Mapping & Counting Reads - BWA & HTSeq
+
 ## 6. Differential Expression Analysis - DESeq2 (Rstudio)
 
 ### Log fold change plot
