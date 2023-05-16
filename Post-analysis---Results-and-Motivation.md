@@ -49,7 +49,7 @@ Here's a table from the Prokka evulation of the Spades and Canu assemblies. Ther
 
 **MUMmerplot:** 
 
-Here we can see that the 
+Here we can see that the Canu assembly maps to the entire reference genome, due to the long red and blue lines covering the whole span.
 
 **BLASTn:** 
 
@@ -60,24 +60,43 @@ Prokka is primarily designed for prokaryotes and provides a functional annotatio
 
 ## 5. Mapping & Counting Reads - BWA & HTSeq
 
+BWA (Burrow Wheeler Alignment) is used to map the reads of the RNA-seq data, meaning it matches the RNA-seq to the refertence genome, which in this case is the Canu-assembly. The RNA-seq data is divided into two different mediums of which E. faecium is grown, Human serum and BH-broth, in which each medium has three samples, resulting in six different RNA-seq files being analyzed. 
+
+Within the BWA-script, first indexing is done to create a data structure from the reference genome that allows quick retrieval of sequence information. After this the BWA-mapping is done (MEM-method), then SAMtools is used to sort the alignment reads of the BWA-mapping, which is also indexed. 
+
+After the BWA-mapping and SAMtools sorting, HTSeq is used to count the number of reads which is mapped/aligned to each gene. 
+
 ## 6. Differential Expression Analysis - DESeq2 (Rstudio)
 
-### Log fold change plot
-<img width="944" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/3a267cb2-65a8-4885-8ecc-a73debffa7de">
+Lastly DESeq2, which is a package in R, is used to analyze the differential expression of the genes between the the two mediums (Human serum and BH) in E. faecium. 
 
+
+**Graph showing the the change in expression between the two mediums and the amount of counts for each gene:**
 
 <img width="936" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/96be1b6d-7fe5-42d7-b273-2943458b5eb1">
 
 
-### Significant differentially expressed genes (alpha = 0.05):
-<img width="475" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/93c89003-4dcb-4dbe-8859-23a45a949ac0">
+**Table showing the top 20 genes which has the highest difference in expression between the two mediums:**
+
+<img width="515" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/e3ffde40-ed60-42b7-a24c-79012a96fa4d">
+
+<img width="521" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/ab447699-b9c4-428a-b9d7-89d87f354bff">
+
+
+**Heatmap of the top 20 genes with largest difference in expression netween the two samples:**
+
+<img width="541" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/27b1884e-05a3-422f-bce2-d321335a68ec">
+
+
+**Number of up and down regulated genes:**
+
+<img width="421" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/9b75d1c8-52e9-46c7-8012-4f285b1b502f">
+
+
 
 ### Significant differentially expressed genes (alpha = 0.01):
 
-<img width="472" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/c65e3b36-219b-448b-9386-832144c0af05">
+<img width="521" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/3318949a-4f3e-44cf-9b61-2491c8b7a09e">
 
-
-
-<img width="470" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/cd1b3a28-0166-4cd1-952f-a382f1bba25a">
 
 
