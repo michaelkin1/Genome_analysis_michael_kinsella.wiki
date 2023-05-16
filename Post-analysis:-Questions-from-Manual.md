@@ -1,43 +1,83 @@
 ## 1. Trimming - Trimmomatic 
 
-Q: How many reads have been discarded after trimming?
+**Q: How many reads have been discarded after trimming?**
 
-Q: How can this affect your future analyses and results?
+A: No reads were discarded after trimming: 
 
-Q: How is the quality of your data after trimming?
+<img width="182" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/d907c4d2-073c-4416-9027-b5649293c6a3">
 
-Q: What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
+**Q: How can this affect your future analyses and results?**
+
+A: Loosing reads could affect downstream analysis by for example loss of information, bias, etc. some reads that are discarded could contribute to relevant/important biological information that may be lost. 
+
+**Q: How is the quality of your data after trimming?**
+
+A: The quality is basically the same before and after trimming, suggesting that the rawdata (Illumina reads) were already trimmed. 
+
+**Q: What do the LEADING, TRAILING and SLIDINGWINDOW options do?**
+
+A: Trimming options:
+
+LEADING: minimum quality score at 5' end, not meeting the requirement will discard those bases
+
+TRAILING: minimum quality score at 3' end, not meeting the requirement will discard those bases
+
+SLIDINGWINDOW: creates a window where if the average score of the bases within the window are discarded if it drops too low. 
 
 ## 2. Assembly - Canu & Spades
 
-Q: What information can you get from the plots and reports given by the assembler (if
-you get any)?
+**Q: What information can you get from the plots and reports given by the assembler (if
+you get any)?**
 
-Q: What intermediate steps generate informative output about the assembly?
+A: Often they will show information about the process which can be used for evaluation. Such as: number of contigs, contig size, potential misassemblies, etc. some assemblers can provide graph to give a graphical representation of contig connections. 
 
-Q: How many contigs do you expect? How many do you obtain?
+**Q: What intermediate steps generate informative output about the assembly?**
 
-Q: What is the difference between a ‘contig’ and a ‘unitig’?
+A: There are multiple steps that generative informative output. Preprocessing: trimming/filtering, can give information of discarded reads, etc. Read overlap analysis: gives information about overlaps such as lenght, quality, etc. Contig generation: FASTA, length, quality (etc.) of contigs. Note that these steps can vary depending on assembler. 
 
-Q: What is the difference between a ‘contig’ and a ‘scaffold’?
+**Q: How many contigs do you expect? How many do you obtain?**
 
-Q: What are the k-mers? What k-mer(s) should you use? What are the problems and
-benefits of choosing a small kmer? And a big k-mer?
 
-Q: Some assemblers can include a read-correction step before doing the assembly.
-What is this step doing?
+**Q: What is the difference between a ‘contig’ and a ‘unitig’?**
 
-Q: How different do different assemblers perform for the same data?
+Contig: A contig is a contiguous sequence representing a stretch of DNA in the genome. It is formed by merging overlapping reads or fragments during the assembly process. Contigs do not contain gaps or unresolved regions.
 
-Q: Can you see any other letter apart from AGTC in your assembly? If so, what are
-those?
+Unitig: A unitig is a refined form of contig that represents a unique and non-redundant sequence in the genome. It is derived by resolving repetitive regions or resolving branching points in the assembly graph. Unitigs optimize the representation of unique sequences and can be longer than contigs.
+
+**Q: What is the difference between a ‘contig’ and a ‘scaffold’?**
+
+Contig: See previous question. 
+
+Scaffold: A scaffold is a higher-level assembly structure that connects contigs. It represents the ordering and orientation of contigs, along with estimated gap sizes between them. Scaffolds provide information about the overall structure and organization of the genome by bridging the gaps between contigs.
+
+**Q: What are the k-mers? What k-mer(s) should you use? What are the problems and
+benefits of choosing a small kmer? And a big k-mer?**
+
+K-mers are sequences of lenght 'k' , taken from a long DNA-sequence that are used as building blocks for the assembly. The size of the k-mer depends on the data and goals. A small k-mer will be able to resolve complex and/or repetitive regions (higher sensitivity), but take longer and are more computationally heavy. A large k-mer will be less complex but are faster and can handle large genomes better (lower sensitivity). 
+
+**Q: Some assemblers can include a read-correction step before doing the assembly.
+What is this step doing?**
+
+It enhances the accuracy of subsequent assembly steps and improves the overall quality of the assembled genome, it includes error correction, consensus building and coverage improvement. 
+
+**Q: How different do different assemblers perform for the same data?**
+
+It can be quite different. Different assemblers can vary in mutilple ways such as algorithms used, parameter sensitivty, some assemblers are better suited for different types of data, etc. Not to mention that assemblers are stochastic. 
+
+**Q: Can you see any other letter apart from AGTC in your assembly? If so, what are
+those?**
+
+I can't find any other letters in my assemblies. However, other letters such as N can be present in the assembly to represent unknown nucleotides or other ambiguous variations. 
 
 ## 3. Quality Control (Pre & Post trimming/Assembly) - MUMmerplot, BLAST, Quast, FastQC
 
-### 
+
+
 ### FastQC: 
-Q: What is the structure of a FASTQ file?
+**Q: What is the structure of a FASTQ file?**
+
+
 
 Q: How is the quality of the data stored in the FASTQ files? How are paired reads
 identified?
