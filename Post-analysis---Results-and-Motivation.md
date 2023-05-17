@@ -85,7 +85,7 @@ Lastly DESeq2, which is a package in R, is used to analyze the differential expr
 <img width="940" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/dd07e4a5-9c7b-4e1d-a8d2-e2f470760dc3">
 
 
-**Heatmap of the top 20 genes with largest difference in expression netween the two samples:**
+**Heatmap of the top 20 genes with largest difference in expression netween the different samples in the two enviroments (BH and human serum):**
 
 <img width="951" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/bfb011a9-e024-410d-ab69-fa34fe4297cf">
 
