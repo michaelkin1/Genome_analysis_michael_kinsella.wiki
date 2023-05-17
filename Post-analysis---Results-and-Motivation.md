@@ -78,19 +78,21 @@ Lastly DESeq2, which is a package in R, is used to analyze the differential expr
 
 **Table showing the top 20 genes which has the highest difference in expression between the two mediums:**
 
-<img width="515" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/e3ffde40-ed60-42b7-a24c-79012a96fa4d">
+<img width="516" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/57bc73ad-f703-43ea-a75a-19a257e06b20">
 
-<img width="521" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/ab447699-b9c4-428a-b9d7-89d87f354bff">
+
+<img width="523" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/2930b820-ee83-44c9-9214-1165e874592d">
+
 
 
 **Heatmap of the top 20 genes with largest difference in expression netween the two samples:**
 
-<img width="541" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/27b1884e-05a3-422f-bce2-d321335a68ec">
+<img width="951" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/bfb011a9-e024-410d-ab69-fa34fe4297cf">
 
 
 **Number of up and down regulated genes:**
 
-<img width="421" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/9b75d1c8-52e9-46c7-8012-4f285b1b502f">
+<img width="416" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/1c783e95-da7c-4c7f-af50-87569cc99526">
 
 
 
