@@ -1,3 +1,12 @@
+# RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum
+
+## Aims of analysis
+Enterococcus faecium is a type of bacteria commonly found in the human digestive system. It can also cause serious bloodstream infections in people who are hospitalized. In the study done by Zhang et al. (2017), they aim to identify specific genes that play a role in the growth of E. faecium in human blood, since previous to their study we don't fully understand how E. faecium is able to survive and grow in the blood during an infection. To delve into this, they analyzed the bacterial RNA (transcriptome) using RNA sequencing (RNA-seq). By examining the gene expression patterns, they hoped to gain insights into the mechanisms that enable E. faecium to thrive in the bloodstream during an infection (Zhang et al. 2017). 
+
+I will be attempting to replicate some of the data-analysis performed in Zhang and his/her colleagues study. 
+
+Below is a summary of the methods and softwares used in trying to replicate Zhang and his colleagues study. 
+
 ## 1. Trimming - Trimmomatic
 
 ### Discussion: 
@@ -85,5 +94,7 @@ Lastly DESeq2, which is a package in R, is used to analyze the differential expr
 
 <img width="255" alt="image" src="https://github.com/michaelkin1/Genome_analysis_michael_kinsella/assets/128709384/adc0ac6c-48e2-45ee-b28a-ef74245b6044">
 
+References: 
+Zhang X, de Maat V, Guzmán Prieto AM, Prajsnar TK, Bayjanov JR, de Been M, Rogers MRC, Bonten MJM, Mesnage S, Willems RJL, van Schaik W. 2017. RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum. BMC genomics 18: 893.
 
 
